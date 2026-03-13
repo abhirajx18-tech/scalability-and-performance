@@ -1,0 +1,79 @@
+# docker/docker-compose.yml
+services:
+  pbft-node-0:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: [
+      "--node-id", "0",
+      "--listen-addr", "0.0.0.0:50051",
+      "--config-file", "/config/config.yaml",
+      "--log-level", "debug"
+    ]
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./config:/config
+      - node-0-data:/data/pbft
+    environment:
+      - RUST_LOG=pbft=debug
+  
+  pbft-node-1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: [
+      "--node-id", "1", 
+      "--listen-addr", "0.0.0.0:50051",
+      "--config-file", "/config/config.yaml",
+      "--log-level", "debug"
+    ]
+    ports:
+      - "50052:50051"
+    volumes:
+      - ./config:/config
+      - node-1-data:/data/pbft
+    environment:
+      - RUST_LOG=pbft=debug
+  
+  pbft-node-2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: [
+      "--node-id", "2",
+      "--listen-addr", "0.0.0.0:50051",
+      "--config-file", "/config/config.yaml", 
+      "--log-level", "debug"
+    ]
+    ports:
+      - "50053:50051"
+    volumes:
+      - ./config:/config
+      - node-2-data:/data/pbft
+    environment:
+      - RUST_LOG=pbft=debug
+  
+  pbft-node-3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: [
+      "--node-id", "3",
+      "--listen-addr", "0.0.0.0:50051",
+      "--config-file", "/config/config.yaml",
+      "--log-level", "debug"
+    ]
+    ports:
+      - "50054:50051"
+    volumes:
+      - ./config:/config
+      - node-3-data:/data/pbft
+    environment:
+      - RUST_LOG=pbft=debug
+  
+volumes:
+  node-0-data:
+  node-1-data:
+  node-2-data:
+  node-3-data:

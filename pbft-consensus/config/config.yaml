@@ -1,0 +1,47 @@
+# pbft-consensus/config/config.yaml
+cluster:
+  total_nodes: 4
+  fault_tolerance: 1  # f=1, total nodes = 3f+1 = 4
+  
+nodes:
+  - id: 0
+    address: "127.0.0.1:50051"
+    public_key: "MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEkO9u7L3g1XhH..."
+    is_genesis: true
+    
+  - id: 1
+    address: "127.0.0.1:50052"
+    public_key: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEyK7p..."
+    
+  - id: 2
+    address: "127.0.0.1:50053"
+    public_key: "MEUCIAaOZk6V4l7X3Wg6..."
+    
+  - id: 3
+    address: "127.0.0.1:50054"
+    public_key: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhyGv..."
+
+consensus:
+  view_timeout_ms: 5000
+  checkpoint_interval: 100
+  max_batch_size: 1000
+  batch_timeout_ms: 100
+  
+network:
+  message_timeout_ms: 3000
+  max_retries: 3
+  heartbeat_interval_ms: 1000
+  
+storage:
+  data_dir: "./data"
+  wal_enabled: true
+  snapshot_interval: 1000
+  
+security:
+  signature_scheme: "ed25519"
+  enable_tls: false
+  certificate_path: "./certs"
+  
+logging:
+  level: "info"
+  file: "./logs/pbft.log"

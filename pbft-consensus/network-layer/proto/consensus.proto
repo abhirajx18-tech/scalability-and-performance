@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package consensus;
+
+// PBFT consensus service definition
+service ConsensusService {
+    // Pre-prepare phase: primary sends request to replicas
+    rpc PrePrepare(PrePrepareMessage) returns (Ack);
+    
+    // Prepare phase: replicas broadcast prepare messages
+    rpc Prepare(PrepareMessage) returns (Ack);
+    
+    // Commit phase: replicas broadcast commit messages
+    rpc Commit(CommitMessage) returns (Ack);
+    
+    // Checkpoint messages
+    rpc Checkpoint(CheckpointMessage) returns (Ack);
+    
+    // View change messages
+    rpc ViewChange(ViewChangeMessage) returns (Ack);
+    
+    // New view messages
+    rpc NewView(NewViewMessage) returns (Ack);
+}
+
+// Pre-prepare message (from primary)
+message PrePrepareMessage {
+    uint64 view = 1;
+    uint64 sequence_number = 2;
+    bytes request_digest = 3;
+    bytes request = 4;
+}
+
+// Prepare message (from replicas)
+message PrepareMessage {
+    uint64 view = 1;
+    uint64 sequence_number = 2;
+    bytes request_digest = 3;
+    uint32 replica_id = 4;
+}
+
+// Commit message (from replicas)
+message CommitMessage {
+    uint64 view = 1;
+    uint64 sequence_number = 2;
+    bytes request_digest = 3;
+    uint32 replica_id = 4;
+}
+
+// Checkpoint message
+message CheckpointMessage {
+    uint64 sequence_number = 1;
+    bytes state_digest = 2;
+    uint32 replica_id = 3;
+}
+
+// View change message
+message ViewChangeMessage {
+    uint64 new_view = 1;
+    uint64 last_stable_checkpoint = 2;
+    repeated CheckpointMessage checkpoint_messages = 3;
+    uint32 replica_id = 4;
+}
+
+// New view message
+message NewViewMessage {
+    uint64 new_view = 1;
+    repeated ViewChangeMessage view_change_messages = 2;
+    uint32 replica_id = 3;
+}
+
+// Generic acknowledgment
+message Ack {
+    bool success = 1;
+    string error_message = 2;
+}

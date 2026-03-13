@@ -1,0 +1,12 @@
+[package]
+name = "pbft-node"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+consensus-core = { path = "../consensus-core" }
+network-layer = { path = "../network-layer" }
+storage-engine = { path = "../storage-engine" }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

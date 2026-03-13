@@ -1,0 +1,38 @@
+{
+  "genesis": {
+    "view": 0,
+    "sequence_number": 0,
+    "timestamp": "2026-02-09T00:00:00Z",
+    "nodes": [
+      {
+        "id": 1,
+        "address": "127.0.0.1:50051",
+        "public_key": "node1-public-key-placeholder"
+      },
+      {
+        "id": 2,
+        "address": "127.0.0.1:50052",
+        "public_key": "node2-public-key-placeholder"
+      },
+      {
+        "id": 3,
+        "address": "127.0.0.1:50053",
+        "public_key": "node3-public-key-placeholder"
+      },
+      {
+        "id": 4,
+        "address": "127.0.0.1:50054",
+        "public_key": "node4-public-key-placeholder"
+      }
+    ],
+    "consensus_params": {
+      "total_nodes": 4,
+      "fault_tolerance": 1,
+      "view_timeout_ms": 10000,
+      "checkpoint_interval": 100
+    },
+    "initial_state": {
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}
